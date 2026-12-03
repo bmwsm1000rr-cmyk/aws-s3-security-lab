@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
   <title id="title">Private S3 bucket security lab architecture</title>
-  <desc id="desc">A CloudFormation template creates a private S3 bucket and a bucket policy that denies non-TLS requests. The bucket has public access blocks, enforced bucket ownership, default SSE-S3 encryption, and versioning. Identity permissions, KMS, logging, and lifecycle rules are outside scope. The lab is not deployed.</desc>
+  <desc id="desc">A CloudFormation template creates a private S3 bucket in the account-regional namespace and a bucket policy that denies non-TLS requests. The bucket has public access blocks, enforced bucket ownership, default SSE-S3 encryption, and versioning. Identity permissions, KMS, logging, and lifecycle rules are outside scope. The lab is not deployed.</desc>
 
   <rect width="1000" height="560" fill="#F3F5F3"/>
   <rect x="24" y="24" width="952" height="512" rx="18" fill="#FFFFFF" stroke="#D8E0DB" stroke-width="1.5"/>
@@ -28,8 +28,8 @@
 
   <rect x="686" y="174" width="250" height="116" rx="10" fill="#192721" stroke="#192721"/>
   <text x="706" y="207" fill="#E8F0E9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">PrivateBucket</text>
-  <text x="706" y="234" fill="#C5D2C9" font-family="Arial, Helvetica, sans-serif" font-size="14">AWS::S3::Bucket created</text>
-  <text x="706" y="255" fill="#C5D2C9" font-family="Arial, Helvetica, sans-serif" font-size="14">by the CloudFormation stack.</text>
+  <text x="706" y="234" fill="#C5D2C9" font-family="Arial, Helvetica, sans-serif" font-size="14">AWS::S3::Bucket</text>
+  <text x="706" y="255" fill="#C5D2C9" font-family="Arial, Helvetica, sans-serif" font-size="14">account-regional namespace.</text>
 
   <text x="64" y="330" fill="#24332A" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">Controls configured on the bucket</text>
 
