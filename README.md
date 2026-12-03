@@ -19,7 +19,9 @@ The diagram reflects the resources in `template.yaml`. IAM permissions are grant
 | Object ownership | `BucketOwnerEnforced` disables ACL-based access |
 | Encryption at rest | Default SSE-S3 encryption for new objects |
 | Recovery from accidental overwrites | S3 Versioning is enabled |
-| Encryption in transit | Bucket policy denies requests that do not use TLS |
+| Encryption in transit | Bucket policy denies non-TLS requests from non-AWS service principals |
+
+The TLS deny excludes direct AWS service principals through `aws:PrincipalIsAWSService: false`. AWS documents that network authorization context can be redacted for service-to-service calls. This exception avoids blocking a direct service principal through this deny; it does not grant access. Review required permissions and authorization context before adding a service integration. See the [AWS S3 policy condition-key examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html).
 
 The [threat model](THREAT_MODEL.md) describes the assumptions and remaining risks.
 
@@ -101,6 +103,7 @@ If you uploaded objects, remove all current and noncurrent object versions and d
 - [Amazon S3 security best practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html)
 - [AWS::S3::Bucket CloudFormation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html)
 - [Blocking public access to Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
+- [AWS S3 bucket policy condition keys and service-principal exceptions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html)
 - [Using IAM policies to require secure transport](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html)
 - [Validate CloudFormation templates with cfn-lint](https://github.com/aws-cloudformation/cfn-lint)
 - [Validate a CloudFormation template with the AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/validate-template.html)
