@@ -39,6 +39,25 @@ aws cloudformation describe-stacks \
   --output table
 ```
 
+## Validate the template before deploying
+
+Install and run [AWS CloudFormation Linter](https://github.com/aws-cloudformation/cfn-lint) to check the template against CloudFormation resource schemas and linter rules:
+
+```sh
+pip install cfn-lint
+cfn-lint template.yaml
+```
+
+You can also ask the CloudFormation service to parse the template with the AWS CLI:
+
+```sh
+aws cloudformation validate-template \
+  --template-body file://template.yaml \
+  --region us-east-1
+```
+
+The AWS CLI command requires AWS credentials. Neither check creates resources. A successful validation does not verify the deployed bucket's runtime state; use the inspection commands below after a sandbox deployment. No validation result is claimed for this repository until these commands are run and recorded.
+
 ## Inspect the deployed controls
 
 These AWS CLI commands are read-only. Replace `YOUR_BUCKET_NAME` and the region with the stack output and your chosen region.
@@ -71,3 +90,5 @@ If you uploaded objects, remove all current and noncurrent object versions and d
 - [AWS::S3::Bucket CloudFormation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html)
 - [Blocking public access to Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
 - [Using IAM policies to require secure transport](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security_iam_service-with-iam.html)
+- [Validate CloudFormation templates with cfn-lint](https://github.com/aws-cloudformation/cfn-lint)
+- [Validate a CloudFormation template with the AWS CLI](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/validate-template.html)
