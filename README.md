@@ -1,6 +1,6 @@
 # AWS S3 Security Lab
 
-A small AWS CloudFormation learning lab for a private general-purpose S3 bucket. The template makes its bucket controls explicit, and the guide includes read-only AWS CLI checks.
+A small AWS CloudFormation learning lab for a private general-purpose S3 bucket. The template makes its bucket controls explicit, uses an account-regional namespace for bucket naming, and documents read-only AWS CLI checks.
 
 > **Study note:** This starter was drafted with AI assistance. It has not been deployed to or validated in a live AWS account; review and validate the controls in a disposable sandbox before treating it as finished work.
 
@@ -14,6 +14,7 @@ The diagram reflects the resources in `template.yaml`. IAM permissions are grant
 
 | Control | Implementation |
 | --- | --- |
+| Bucket naming | `BucketNamePrefix` with `BucketNamespace: account-regional` reserves the generated name to this AWS account and Region, so another account cannot recreate it after deletion |
 | Public access | All four bucket-level S3 Block Public Access settings are enabled |
 | Object ownership | `BucketOwnerEnforced` disables ACL-based access |
 | Encryption at rest | Default SSE-S3 encryption for new objects |
@@ -26,7 +27,9 @@ The [threat model](THREAT_MODEL.md) describes the assumptions and remaining risk
 
 The stack was not deployed while preparing this repository. Use a throwaway AWS account or sandbox, avoid uploading sensitive data, and review AWS pricing before creating resources. You need AWS CLI credentials and permission to create a CloudFormation stack, an S3 bucket, and a bucket policy.
 
-Replace `us-east-1` with a region available to your sandbox account:
+Account-regional bucket names are unavailable in Middle East (Bahrain) and Middle East (UAE). The example below uses `us-east-1`, which supports this namespace. The fixed prefix permits one stack per account and Region; before creating another stack in the same account and Region, change `BucketNamePrefix` in the template to a unique lowercase prefix. Changing the bucket namespace requires replacing the bucket, so do not treat that change as an in-place migration for a bucket containing data.
+
+Replace `us-east-1` with a supported Region available to your sandbox account:
 
 ```sh
 aws cloudformation deploy \
@@ -66,7 +69,7 @@ The AWS CLI command requires AWS credentials. Neither check creates resources. A
 
 ## Inspect the deployed controls
 
-These AWS CLI commands are read-only. Replace `YOUR_BUCKET_NAME` and the region with the stack output and your chosen region.
+These AWS CLI commands are read-only. Replace `YOUR_BUCKET_NAME` and the Region with the stack output and your chosen Region.
 
 ```sh
 aws s3api get-public-access-block --bucket YOUR_BUCKET_NAME --region us-east-1
@@ -92,6 +95,7 @@ If you uploaded objects, remove all current and noncurrent object versions and d
 
 ## References
 
+- [Amazon S3 bucket namespaces](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html)
 - [Amazon S3 security best practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html)
 - [AWS::S3::Bucket CloudFormation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html)
 - [Blocking public access to Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)
