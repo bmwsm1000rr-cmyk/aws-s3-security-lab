@@ -17,9 +17,22 @@ The template does not create an IAM user, role, or identity policy. The permissi
 | Anonymous access granted through public ACLs or a public bucket policy | All four bucket-level S3 Block Public Access settings are enabled; ACLs are disabled with `BucketOwnerEnforced` ownership. | Review account and organization controls, IAM policies, and any future policy changes as well. |
 | Requests reach S3 over unencrypted HTTP | The bucket policy explicitly denies requests when `aws:SecureTransport` is false. | Clients must use HTTPS. Service integrations should be checked before adding them. |
 | New objects are uploaded without an encryption header | The bucket has default SSE-S3 encryption. | This sets the default encryption behavior; this lab does not enforce one algorithm against every possible explicit upload header. |
-| An object is overwritten or deleted by mistake | Versioning keeps prior object versions. | Versioning is not an immutable backup and can increase storage costs. A principal with sufficient permissions can delete versions. |
+| An object is overwritten or deleted by mistake | Versioning keeps prior object versions. | Versioning is not an immutable backup and can increase storage costs. Without lifecycle rules, old versions can accumulate indefinitely. A principal with sufficient permissions can delete versions. |
 | A credential with bucket permissions is compromised | No identity permissions are granted by this stack. | Least-privilege IAM, MFA, credential controls, monitoring, and incident response must be designed separately. |
 | Unauthorized activity goes undetected | Not covered by this template. | Add and review CloudTrail data events or another suitable audit strategy for a real workload. |
+
+## Related AWS Security Hub CSPM controls
+
+This is a documentation mapping between settings in `template.yaml` and related [AWS Security Hub CSPM controls](https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html). It is not a Security Hub scan result, a finding, or a compliance claim. The stack has not been deployed.
+
+| Control reference | Related setting in this lab |
+| --- | --- |
+| **S3.5 — Require requests to use TLS** | The bucket policy denies `s3:*` requests when `aws:SecureTransport` is false. |
+| **S3.8 — Block public access** | All four bucket-level Block Public Access settings are enabled. |
+| **S3.12 — Do not use ACLs to manage access** | `BucketOwnerEnforced` disables ACLs for the bucket. |
+| **S3.14 — Enable versioning** | Bucket versioning is enabled. |
+
+The template does not configure **S3.1 account-level Block Public Access**, **S3.9 server access logging**, **S3.10/S3.13 lifecycle rules**, or **S3.17 AWS KMS encryption**. It uses default SSE-S3 encryption instead. These controls are intentionally outside this small lab; evaluate them against a workload's requirements before using a design in a real environment.
 
 ## Out of scope
 
