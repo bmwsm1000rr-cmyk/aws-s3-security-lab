@@ -19,9 +19,9 @@ The diagram reflects the resources in `template.yaml`. IAM permissions are grant
 | Object ownership | `BucketOwnerEnforced` disables ACL-based access |
 | Encryption at rest | Default SSE-S3 encryption for new objects |
 | Recovery from accidental overwrites | S3 Versioning is enabled |
-| Encryption in transit | Bucket policy denies non-TLS requests from non-AWS service principals |
+| Encryption in transit | Bucket policy denies non-HTTPS requests and requests using TLS below 1.2 for non-AWS service principals |
 
-The TLS deny excludes direct AWS service principals through `aws:PrincipalIsAWSService: false`. AWS documents that network authorization context can be redacted for service-to-service calls. This exception avoids blocking a direct service principal through this deny; it does not grant access. Review required permissions and authorization context before adding a service integration. See the [AWS S3 policy condition-key examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html).
+Both deny statements exclude direct AWS service principals through `aws:PrincipalIsAWSService: false`. AWS documents that network context such as `aws:SecureTransport` and `s3:TlsVersion` can be redacted for service-to-service calls. This exception does not grant access; the service still needs an applicable allow. Review required permissions and authorization context before adding a service integration. See the [AWS S3 policy condition-key examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html).
 
 The [threat model](THREAT_MODEL.md) describes the assumptions and remaining risks.
 
@@ -83,7 +83,7 @@ aws s3api get-bucket-versioning --bucket YOUR_BUCKET_NAME --region us-east-1
 aws s3api get-bucket-policy --bucket YOUR_BUCKET_NAME --region us-east-1
 ```
 
-Expected results: every public-access setting is `true`; ownership is `BucketOwnerEnforced`; default encryption is `AES256`; versioning is `Enabled`; and the bucket policy contains the `DenyInsecureTransport` statement.
+Expected results: every public-access setting is `true`; ownership is `BucketOwnerEnforced`; default encryption is `AES256`; versioning is `Enabled`; and the bucket policy contains the `DenyInsecureTransport` and `DenyLegacyTls` statements.
 
 ## Remove the lab
 
