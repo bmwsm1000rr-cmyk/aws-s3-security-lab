@@ -4,6 +4,12 @@ A small AWS CloudFormation learning lab for a private general-purpose S3 bucket.
 
 > **Study note:** This starter was drafted with AI assistance. It has not been deployed to or validated in a live AWS account; review and validate the controls in a disposable sandbox before treating it as finished work.
 
+## Architecture
+
+![Diagram of the caller, TLS-deny bucket policy, private S3 bucket, and configured security controls](architecture.svg)
+
+The diagram reflects the resources in `template.yaml`. IAM permissions are granted outside this template.
+
 ## Controls
 
 | Control | Implementation |
