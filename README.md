@@ -48,6 +48,8 @@ aws cloudformation describe-stacks \
   --output table
 ```
 
+With the default prefix, the `BucketName` output should follow `s3-security-lab-<12-digit-account-id>-<region>-an`. This suffix ties the name to the account and Region; the example deploys to `us-east-1`.
+
 ## Validate the template before deploying
 
 Install and run [AWS CloudFormation Linter](https://github.com/aws-cloudformation/cfn-lint) to check the template against CloudFormation resource schemas and linter rules:
