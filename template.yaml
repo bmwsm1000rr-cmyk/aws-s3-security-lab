@@ -5,6 +5,8 @@ Resources:
   PrivateBucket:
     Type: AWS::S3::Bucket
     Properties:
+      BucketNamePrefix: s3-security-lab
+      BucketNamespace: account-regional
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         BlockPublicPolicy: true
