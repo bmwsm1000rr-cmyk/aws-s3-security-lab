@@ -40,6 +40,18 @@ Resources:
               Bool:
                 aws:SecureTransport: "false"
                 aws:PrincipalIsAWSService: "false"
+          - Sid: DenyLegacyTls
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt PrivateBucket.Arn
+              - !Sub "${PrivateBucket.Arn}/*"
+            Condition:
+              NumericLessThan:
+                s3:TlsVersion: 1.2
+              Bool:
+                aws:PrincipalIsAWSService: "false"
 
 Outputs:
   BucketName:
