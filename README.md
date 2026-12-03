@@ -2,6 +2,8 @@
 
 A small AWS CloudFormation learning lab for a private general-purpose S3 bucket. The template makes its bucket controls explicit, and the guide includes read-only AWS CLI checks.
 
+> **Study note:** This starter was drafted with AI assistance. It has not been deployed to or validated in a live AWS account; review and validate the controls in a disposable sandbox before treating it as finished work.
+
 ## Controls
 
 | Control | Implementation |
