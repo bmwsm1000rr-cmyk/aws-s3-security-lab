@@ -39,6 +39,7 @@ Resources:
             Condition:
               Bool:
                 aws:SecureTransport: "false"
+                aws:PrincipalIsAWSService: "false"
 
 Outputs:
   BucketName:
