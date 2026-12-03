@@ -15,6 +15,7 @@ The template does not create an IAM user, role, or identity policy. The permissi
 | Threat | Control in this lab | Remaining consideration |
 | --- | --- | --- |
 | Anonymous access granted through public ACLs or a public bucket policy | All four bucket-level S3 Block Public Access settings are enabled; ACLs are disabled with `BucketOwnerEnforced` ownership. | Review account and organization controls, IAM policies, and any future policy changes as well. |
+| Another account recreates a deleted bucket name and receives requests intended for the old bucket | `BucketNamespace: account-regional` reserves the generated name to this AWS account and Region. | Account-regional bucket names are unavailable in Middle East (Bahrain) and Middle East (UAE). The fixed prefix permits one matching stack per account and Region. |
 | Requests reach S3 over unencrypted HTTP | The bucket policy explicitly denies requests when `aws:SecureTransport` is false. | Clients must use HTTPS. Service integrations should be checked before adding them. |
 | New objects are uploaded without an encryption header | The bucket has default SSE-S3 encryption. | This sets the default encryption behavior; this lab does not enforce one algorithm against every possible explicit upload header. |
 | An object is overwritten or deleted by mistake | Versioning keeps prior object versions. | Versioning is not an immutable backup and can increase storage costs. Without lifecycle rules, old versions can accumulate indefinitely. A principal with sufficient permissions can delete versions. |
@@ -37,3 +38,9 @@ The template does not configure **S3.1 account-level Block Public Access**, **S3
 ## Out of scope
 
 This lab does not configure account-wide S3 Block Public Access, IAM policies, KMS keys, CloudTrail data events, server access logging, lifecycle rules, replication, backup, network boundaries, or alerting. Those controls depend on workload requirements and account design.
+
+## References
+
+- [Namespaces for general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html)
+- [AWS::S3::Bucket CloudFormation reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-s3-bucket.html)
+- [Amazon S3 security best practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html)
